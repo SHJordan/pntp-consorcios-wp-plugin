@@ -1,0 +1,15 @@
+{
+  "name": "shjordan/pntp-consorcios-wp-plugin",
+  "description": "Plugin WordPress modular para Consórcios Públicos no PNTP 2026 (ATRICON): Atividades Finalísticas (Dim. 25) e Orçamento do Consórcio (11.11).",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=8.1"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10.5"
+  },
+  "scripts": {
+    "test": "phpunit"
+  }
+}

@@ -3,7 +3,7 @@
  * Plugin Name:       PNTP Consórcios Públicos (Dimensão 25 + Critério 11.11)
  * Plugin URI:        https://github.com/SHJordan/pntp-consorcios-wp-plugin
  * Description:       Módulos para Consórcios Públicos na Cartilha PNTP 2026 (ATRICON / Lei nº 11.107/2005): Atividades Finalísticas (Dim. 25: Protocolo de Intenções, Estatuto, Contratos de Rateio e Programa, Atas, Entes Consorciados) e Orçamento do Consórcio (11.11).
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            SHJordan
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WK_PNTPC_VERSION', '1.0.0' );
+define( 'WK_PNTPC_VERSION', '1.0.1' );
 define( 'WK_PNTPC_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WK_PNTPC_URL', plugin_dir_url( __FILE__ ) );
 

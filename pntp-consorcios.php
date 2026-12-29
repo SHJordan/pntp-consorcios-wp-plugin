@@ -47,22 +47,6 @@ add_action(
 
 add_action(
 	'wp_enqueue_scripts',
-	static function (): void {
-		if ( ! WK_PNTPC_Post_Types::is_consorcios_query() ) {
-			return;
-		}
-		wp_enqueue_style(
-			'wk-pntpc-public',
-			WK_PNTPC_URL . 'assets/css/public.css',
-			array(),
-			WK_PNTPC_VERSION
-		);
-		wp_enqueue_script(
-			'wk-pntpc-public',
-			WK_PNTPC_URL . 'assets/js/public.js',
-			array(),
-			WK_PNTPC_VERSION,
-			true
-		);
-	}
+	array( 'WK_PNTPC_Public_Renderer', 'enqueue_assets' ),
+	20
 );

@@ -60,7 +60,7 @@ class WK_PNTPC_Public_Renderer {
 		if ( '' === $norm || '—' === $norm || '-' === $norm ) {
 			return 'pntp-badge pntp-badge--neutral';
 		}
-		foreach ( array( 'inativ', 'irreg', 'desativ', 'cancel', 'encerrad', 'desligad' ) as $danger ) {
+		foreach ( array( 'inativ', 'irreg', 'desativ', 'cancel', 'encerrad', 'desligad', 'retirad' ) as $danger ) {
 			if ( str_contains( $norm, $danger ) ) {
 				return 'pntp-badge pntp-badge--danger';
 			}

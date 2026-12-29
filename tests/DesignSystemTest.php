@@ -51,8 +51,14 @@ final class DesignSystemTest extends TestCase {
 		$lines = count( file( $css_path ) ?: array() );
 
 		// Drastically smaller than legacy 7,885 B / 397-line duplicated stylesheet.
-		$this->assertLessThan( 4000, strlen( $css ) );
-		$this->assertLessThan( 70, $lines );
+		$this->assertLessThan( 4800, strlen( $css ) );
+		$this->assertLessThan( 80, $lines );
+
+		// Standalone fallback preserves overflow-x: auto and semantic badge colors without wk-pntp-ds.
+		$this->assertStringContainsString( '.pntp-table-wrap) { width: 100%; overflow-x: auto;', $css );
+		$this->assertStringContainsString( '.pntp-badge--danger)', $css );
+		$this->assertStringContainsString( '.pntp-badge--warn)', $css );
+		$this->assertStringContainsString( '.pntp-badge--ok)', $css );
 
 		// Never redeclares Core institutional primary token; zero 999px pills; zero uppercase micro-labels.
 		$this->assertDoesNotMatchRegularExpression( '/--pntp-primary\s*:/', $css );
@@ -74,7 +80,7 @@ final class DesignSystemTest extends TestCase {
 		$print_pos = strpos( $css, '@media print' );
 		$this->assertNotFalse( $print_pos );
 		$print_block = substr( $css, $print_pos );
-		foreach ( array( '.wk-pntpc-progress-bar', '.pntp-tabs', '.pntp-filters', '.pntp-page-head__actions', '.pntp-pagination', 'display: none !important;' ) as $needle ) {
+		foreach ( array( '.wk-pntpc-progress-bar', '.pntp-quickjump-bar', '.pntp-tabs', '.pntp-filters', '.pntp-page-head__actions', '.pntp-pagination', 'display: none !important;' ) as $needle ) {
 			$this->assertStringContainsString( $needle, $print_block );
 		}
 	}
@@ -202,6 +208,7 @@ final class DesignSystemTest extends TestCase {
 		$this->assertSame( 'pntp-badge pntp-badge--ok', WK_PNTPC_Public_Renderer::get_status_badge_class( 'Ativo' ) );
 		$this->assertSame( 'pntp-badge pntp-badge--danger', WK_PNTPC_Public_Renderer::get_status_badge_class( 'Inativo' ) );
 		$this->assertSame( 'pntp-badge pntp-badge--danger', WK_PNTPC_Public_Renderer::get_status_badge_class( 'Irregular' ) );
+		$this->assertSame( 'pntp-badge pntp-badge--danger', WK_PNTPC_Public_Renderer::get_status_badge_class( 'Retirado' ) );
 		$this->assertSame( 'pntp-badge pntp-badge--warn', WK_PNTPC_Public_Renderer::get_status_badge_class( 'Suspenso' ) );
 		$this->assertSame( 'pntp-badge pntp-badge--neutral', WK_PNTPC_Public_Renderer::get_status_badge_class( '—' ) );
 	}

@@ -39,6 +39,32 @@ if ( ! class_exists( 'WP_Query', false ) ) {
 		public array $posts       = array();
 		public int $found_posts   = 0;
 		public int $max_num_pages = 1;
+		/** @var array<string, mixed> */
+		public array $query_vars  = array();
+		public bool $main_query   = true;
+
+		/**
+		 * @param array<string, mixed> $args Optional query args.
+		 */
+		public function __construct( array $args = array() ) {
+			$this->query_vars = $args;
+		}
+
+		public function is_main_query(): bool {
+			return $this->main_query;
+		}
+
+		public function is_post_type_archive( string $cpt = '' ): bool {
+			return '' !== WK_PNTPC_Test_State::$archive_cpt && ( '' === $cpt || WK_PNTPC_Test_State::$archive_cpt === $cpt );
+		}
+
+		public function get( string $var, $default = '' ) {
+			return $this->query_vars[ $var ] ?? $default;
+		}
+
+		public function set( string $var, $value ): void {
+			$this->query_vars[ $var ] = $value;
+		}
 	}
 }
 
@@ -196,7 +222,7 @@ if ( ! function_exists( 'get_query_var' ) ) {
 }
 if ( ! function_exists( 'have_posts' ) ) {
 	function have_posts(): bool {
-		return WK_PNTPC_Test_State::$loop_index === 0 && WK_PNTPC_Test_State::$current_post_id > 0;
+		return 0 === WK_PNTPC_Test_State::$loop_index && isset( WK_PNTPC_Test_State::$posts[ WK_PNTPC_Test_State::$current_post_id ] );
 	}
 }
 if ( ! function_exists( 'the_post' ) ) {
@@ -265,6 +291,10 @@ if ( ! function_exists( 'home_url' ) ) {
 }
 if ( ! function_exists( 'esc_url' ) ) {
 	function esc_url( string $url ): string {
+		$url = trim( $url );
+		if ( '' === $url || 1 === preg_match( '/^(?:javascript|data|vbscript):/i', $url ) ) {
+			return '';
+		}
 		return htmlspecialchars( $url, ENT_QUOTES, 'UTF-8' );
 	}
 }

@@ -56,9 +56,9 @@ final class DesignSystemTest extends TestCase {
 
 		// Standalone fallback preserves overflow-x: auto and semantic badge colors without wk-pntp-ds.
 		$this->assertStringContainsString( '.pntp-table-wrap) { width: 100%; overflow-x: auto;', $css );
-		$this->assertStringContainsString( '.pntp-badge--danger)', $css );
-		$this->assertStringContainsString( '.pntp-badge--warn)', $css );
-		$this->assertStringContainsString( '.pntp-badge--ok)', $css );
+		$this->assertMatchesRegularExpression( '/\.pntp-badge--danger\)\s*\{[^}]*background\s*:[^}]*color\s*:/', $css );
+		$this->assertMatchesRegularExpression( '/\.pntp-badge--warn\)\s*\{[^}]*background\s*:[^}]*color\s*:/', $css );
+		$this->assertMatchesRegularExpression( '/\.pntp-badge--ok\)\s*\{[^}]*background\s*:[^}]*color\s*:/', $css );
 
 		// Never redeclares Core institutional primary token; zero 999px pills; zero uppercase micro-labels.
 		$this->assertDoesNotMatchRegularExpression( '/--pntp-primary\s*:/', $css );

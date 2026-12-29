@@ -154,7 +154,7 @@
 		if (!root || !root.contains(link)) {
 			return;
 		}
-		if (!link.closest('.wk-pntpc-tabs, .wk-pntpc-pagination, .wk-pntpc-filters')) {
+		if (!link.closest('.pntp-tabs, .pntp-pagination, .pntp-filters, .wk-pntpc-tabs, .wk-pntpc-pagination, .wk-pntpc-filters')) {
 			return;
 		}
 		e.preventDefault();
@@ -163,7 +163,11 @@
 
 	document.addEventListener('submit', function (e) {
 		var form = e.target;
-		if (!form || !form.classList || !form.classList.contains('wk-pntpc-filters')) {
+		if (!form || !form.classList || (!form.classList.contains('pntp-filters') && !form.classList.contains('wk-pntpc-filters'))) {
+			return;
+		}
+		var root = findRoot(document);
+		if (!root || !root.contains(form)) {
 			return;
 		}
 		e.preventDefault();
@@ -172,10 +176,14 @@
 
 	document.addEventListener('input', function (e) {
 		var input = e.target;
-		if (!input || input.tagName !== 'INPUT' || !input.closest('.wk-pntpc-filters')) {
+		if (!input || input.tagName !== 'INPUT' || !input.closest('.pntp-filters, .wk-pntpc-filters')) {
 			return;
 		}
 		var form = input.closest('form');
+		var root = findRoot(document);
+		if (!form || !root || !root.contains(form)) {
+			return;
+		}
 		var name = input.getAttribute('name') || '';
 		var val = input.value;
 		requestSeq++;

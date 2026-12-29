@@ -11,9 +11,71 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class WK_PNTPC_Public_Renderer {
 
+	public const PUBLIC_STYLE_HANDLE  = 'wk-pntpc-public';
+	public const PUBLIC_SCRIPT_HANDLE = 'wk-pntpc-public';
+
 	public static function init(): void {
 		add_filter( 'template_include', array( __CLASS__, 'route_templates' ), 50 );
 		add_action( 'pre_get_posts', array( __CLASS__, 'filter_archive_query' ) );
+	}
+
+	/**
+	 * Resolve public stylesheet dependencies, declaring `wk-pntp-ds` when registered by Core.
+	 *
+	 * @return string[]
+	 */
+	public static function get_style_dependencies(): array {
+		return ( function_exists( 'wp_style_is' ) && wp_style_is( 'wk-pntp-ds', 'registered' ) )
+			? array( 'wk-pntp-ds' )
+			: array();
+	}
+
+	/**
+	 * Enqueue frontend stylesheet (with conditional `wk-pntp-ds` dependency) and PJAX script.
+	 */
+	public static function enqueue_assets(): void {
+		if ( ! WK_PNTPC_Post_Types::is_consorcios_query() ) {
+			return;
+		}
+		wp_enqueue_style(
+			self::PUBLIC_STYLE_HANDLE,
+			WK_PNTPC_URL . 'assets/css/public.css',
+			self::get_style_dependencies(),
+			WK_PNTPC_VERSION
+		);
+		wp_enqueue_script(
+			self::PUBLIC_SCRIPT_HANDLE,
+			WK_PNTPC_URL . 'assets/js/public.js',
+			array(),
+			WK_PNTPC_VERSION,
+			true
+		);
+	}
+
+	/**
+	 * Map semantic status strings to canonical `.pntp-badge` modifier classes (4px radius, no pills).
+	 */
+	public static function get_status_badge_class( string $status ): string {
+		$norm = strtolower( trim( function_exists( 'remove_accents' ) ? remove_accents( $status ) : $status ) );
+		if ( '' === $norm || '—' === $norm || '-' === $norm ) {
+			return 'pntp-badge pntp-badge--neutral';
+		}
+		foreach ( array( 'inativ', 'irreg', 'desativ', 'cancel', 'encerrad', 'desligad', 'retirad' ) as $danger ) {
+			if ( str_contains( $norm, $danger ) ) {
+				return 'pntp-badge pntp-badge--danger';
+			}
+		}
+		foreach ( array( 'suspens', 'pendente', 'andamento', 'analise', 'aguard' ) as $warn ) {
+			if ( str_contains( $norm, $warn ) ) {
+				return 'pntp-badge pntp-badge--warn';
+			}
+		}
+		foreach ( array( 'ativo', 'ativa', 'vigente', 'regular', 'publicad' ) as $ok ) {
+			if ( str_contains( $norm, $ok ) ) {
+				return 'pntp-badge pntp-badge--ok';
+			}
+		}
+		return 'pntp-badge pntp-badge--neutral';
 	}
 
 	public static function route_templates( string $template ): string {
